@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dietitian · food and medicine, straight from the label</title>
+<meta name="description" content="Ask whether a food, drink or supplement is a problem with your medicine. Answers cite official drug labels.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#q">Skip to question</a>
+<header class="mast">
+  <p class="mark"><span class="rx" aria-hidden="true">℞</span> Dietitian</p>
+  <p class="tag">Food and medicine, straight from the label.</p>
+</header>
+
+<div class="shell">
+  <main id="chat" aria-label="Conversation">
+    <section id="empty" class="hero">
+      <h1>Is that safe<br>with <em>your</em> tablets?</h1>
+      <p class="lede">Ask about a food, drink or supplement. An AI pharmacist-assistant looks it up in official drug labels and shows you the exact sentence it relied on.</p>
+      <ul class="examples" aria-label="Example questions">
+        <li><button type="button">Can I eat spinach while taking Coumadin?</button></li>
+        <li><button type="button">Is grapefruit juice safe with atorvastatin?</button></li>
+        <li><button type="button">Can I drink beer on metronidazole?</button></li>
+        <li><button type="button">Should I take levothyroxine with coffee?</button></li>
+      </ul>
+    </section>
+    <ol id="log" aria-live="polite"></ol>
+    <form id="ask" autocomplete="off">
+      <label for="q" class="sr">Your question</label>
+      <input id="q" maxlength="400" required minlength="3" placeholder="Ask about a food and a medicine…">
+      <button id="go">Ask</button>
+    </form>
+    <p class="fine">Information from public drug labels (MedlinePlus, FDA). Not medical advice. Check with your doctor or pharmacist before changing food, medicines or supplements.</p>
+  </main>
+
+  <aside aria-label="Tools">
+    <section class="card" aria-labelledby="pb">
+      <h2 id="pb">Your pill box</h2>
+      <p class="hint">Save your medicines, then ask about “my medicines”. Stored only for this browser.</p>
+      <ul id="meds" class="chips"></ul>
+      <form id="addmed">
+        <label for="med" class="sr">Add a medicine</label>
+        <input id="med" list="druglist" placeholder="Add a medicine, e.g. warfarin" maxlength="80">
+        <button>Add</button>
+      </form>
+      <p id="medmsg" class="msg" role="status"></p>
+      <datalist id="druglist"></datalist>
+    </section>
+
+    <section class="card" aria-labelledby="qc">
+      <h2 id="qc">Quick check</h2>
+      <p class="hint">No AI here. Shows the matching sentences from the labels, word for word.</p>
+      <form id="check">
+        <label for="cd" class="sr">Medicine</label><input id="cd" list="druglist" placeholder="Medicine" required maxlength="80">
+        <label for="cf" class="sr">Food</label><input id="cf" placeholder="Food or drink, e.g. milk" required maxlength="80">
+        <button>Look up</button>
+      </form>
+      <div id="checkout" aria-live="polite"></div>
+    </section>
+  </aside>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

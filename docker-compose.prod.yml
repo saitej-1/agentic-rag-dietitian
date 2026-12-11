@@ -1,0 +1,17 @@
+# Server deployment:  docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build
+# Needs a .env with DOMAIN, MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD and the LLM_* settings (see DEPLOY.md).
+services:
+  mysql: { ports: !reset [] }
+  mongo: { ports: !reset [] }
+  api:   { ports: !reset [] , restart: unless-stopped }
+  nlp:   { restart: unless-stopped }
+  caddy:
+    profiles: [app]
+    image: caddy:2
+    restart: unless-stopped
+    environment: { DOMAIN: "${DOMAIN:?set DOMAIN in .env}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", caddy_data:/data]
+    depends_on: [api]
+volumes:
+  caddy_data:

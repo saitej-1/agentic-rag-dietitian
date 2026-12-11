@@ -1,0 +1,57 @@
+# Dev:   docker compose up -d mysql mongo      (databases only; run nlp and api on the host)
+# Full:  docker compose --profile app up -d --build
+# Fill the knowledge base once:  docker compose --profile app run --rm nlp python -m app.ingest
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: dietitian
+      MYSQL_USER: dietitian
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dietitian_dev}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev}
+    ports: ["127.0.0.1:3307:3306"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root_dev}"]
+      interval: 5s
+      retries: 20
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:27018:27017"]
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 20
+  nlp:
+    profiles: [app]
+    build: { context: ., dockerfile: nlp/Dockerfile }
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dietitian_dev}
+    depends_on: { mysql: { condition: service_healthy }, mongo: { condition: service_healthy } }
+    volumes: [nlp_cache:/app/data]
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: api/Dockerfile }
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dietitian_dev}
+      NLP_URL: http://nlp:8000
+      # Ollama on the host by default. For a hosted model set all three (any OpenAI-compatible provider).
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [nlp]
+volumes:
+  mysql_data:
+  mongo_data:
+  nlp_cache:

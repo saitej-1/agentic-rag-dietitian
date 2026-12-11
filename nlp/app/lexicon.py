@@ -48,7 +48,7 @@ FOODS: dict[str, tuple[str, list[str]]] = {
     "garlic": ("herb", []), "ginger": ("herb", []), "ginkgo": ("herb", ["ginkgo biloba"]),
     "st. john's wort": ("herb", ["st john's wort", "hypericum"]),
     "cranberry": ("fruit", ["cranberry juice"]),
-    "orange juice": ("drink", ["fruit juice", "apple juice", "juice"]),
+    "orange juice": ("drink", ["fruit juice", "apple juice"]),
     "antacids": ("supplement", ["antacid"]),
     "water": ("drink", ["glass of water", "full glass of water", "plenty of fluids", "fluids"]),
     "food": ("meal", ["with meals", "with food", "empty stomach", "after meals", "before meals", "with a meal"]),
@@ -62,3 +62,66 @@ ADVICE_PATTERNS: list[tuple[str, str]] = [
     ("with_food", r"\b(with (a )?(meal|food|full glass of water)|after (a )?meals?|take .* with food|empty stomach)\b"),
     ("monitor", r"\b(ask your doctor|talk to your doctor|check with|tell your doctor|consistent|monitor|keep .* steady)\b"),
 ]
+
+
+# ---- Second batch: more medicines (incl. common Indian brands) and foods. Same rules: vocabulary only. ----
+_DRUGS_MORE: dict[str, list[str]] = {
+    # stomach
+    "rabeprazole": ["aciphex", "rablet"], "esomeprazole": ["nexium", "nexpro"], "lansoprazole": ["prevacid"],
+    "ondansetron": ["zofran", "ondem"], "metoclopramide": ["reglan"], "loperamide": ["imodium"],
+    "ursodiol": ["ursodeoxycholic acid"], "sulfasalazine": ["azulfidine"], "mesalamine": ["asacol"],
+    # heart, pressure, cholesterol
+    "valsartan": ["diovan"], "olmesartan": ["benicar"], "candesartan": ["atacand"], "bisoprolol": ["zebeta"],
+    "carvedilol": ["coreg"], "clonidine": ["catapres"], "hydralazine": [], "isosorbide mononitrate": ["imdur"],
+    "torsemide": ["demadex"], "chlorthalidone": [], "ezetimibe": ["zetia"], "fenofibrate": ["tricor"],
+    "gemfibrozil": ["lopid"], "pravastatin": ["pravachol"], "apixaban": ["eliquis"], "rivaroxaban": ["xarelto"],
+    "ticagrelor": ["brilinta"], "tamsulosin": ["flomax"], "finasteride": ["proscar"], "tadalafil": ["cialis"],
+    # diabetes and thyroid
+    "glyburide": ["glibenclamide", "diabeta"], "linagliptin": ["tradjenta"], "empagliflozin": ["jardiance"],
+    "dapagliflozin": ["farxiga"], "canagliflozin": ["invokana"], "methimazole": ["tapazole"], "liothyronine": ["cytomel"],
+    # infections
+    "amoxicillin and clavulanate": ["augmentin", "co-amoxiclav"], "cephalexin": ["cefalexin", "keflex"],
+    "cefuroxime": ["ceftin"], "cefdinir": ["omnicef"], "cefixime": ["suprax"], "clarithromycin": ["biaxin"],
+    "erythromycin": [], "clindamycin": ["cleocin"], "minocycline": ["minocin"], "moxifloxacin": ["avelox"],
+    "ofloxacin": ["floxin"], "nitrofurantoin": ["macrobid"],
+    "sulfamethoxazole and trimethoprim": ["co-trimoxazole", "bactrim", "septran"], "terbinafine": ["lamisil"],
+    "fluconazole": ["diflucan"], "griseofulvin": ["gris-peg"], "acyclovir": ["zovirax"], "albendazole": ["albenza", "zentel"],
+    "ivermectin": ["stromectol"], "praziquantel": ["biltricide"], "hydroxychloroquine": ["plaquenil", "hcqs"],
+    "chloroquine": ["aralen"], "ethambutol": ["myambutol"], "pyrazinamide": [], "efavirenz": ["sustiva"],
+    "lamivudine": ["epivir"], "tenofovir": ["viread"], "dolutegravir": ["tivicay"],
+    # pain, steroids, allergy, lungs
+    "tramadol": ["ultram"], "ketorolac": ["toradol"], "celecoxib": ["celebrex"], "meloxicam": ["mobic"],
+    "indomethacin": ["indocin"], "prednisolone": ["orapred"], "dexamethasone": ["decadron"],
+    "methylprednisolone": ["medrol"], "hydrocortisone": ["cortef"], "albuterol": ["salbutamol", "ventolin", "proair"],
+    "fexofenadine": ["allegra"], "levocetirizine": ["xyzal"], "hydroxyzine": ["atarax"],
+    "baclofen": ["lioresal"], "cyclobenzaprine": ["flexeril"], "methocarbamol": ["robaxin"], "sumatriptan": ["imitrex"],
+    # brain and mood
+    "gabapentin": ["neurontin"], "pregabalin": ["lyrica"], "amitriptyline": ["elavil"], "escitalopram": ["lexapro"],
+    "clonazepam": ["klonopin", "rivotril"], "alprazolam": ["xanax"], "zolpidem": ["ambien"], "levetiracetam": ["keppra"],
+    "lamotrigine": ["lamictal"], "olanzapine": ["zyprexa"], "risperidone": ["risperdal"], "quetiapine": ["seroquel"],
+    "haloperidol": ["haldol"],
+    # immune and cancer
+    "azathioprine": ["imuran"], "mycophenolate": ["cellcept"], "letrozole": ["femara"], "anastrozole": ["arimidex"],
+    # extra brands for medicines already listed
+    "pantoprazole": ["pantocid", "pantop"], "aspirin": ["ecosprin"], "metformin": ["glycomet"],
+    "levothyroxine": ["thyronorm"], "azithromycin": ["azithral"], "telmisartan": ["telma"], "atorvastatin": ["atorva"],
+}
+for _name, _aliases in _DRUGS_MORE.items():
+    _cur = DRUGS.setdefault(_name, [])
+    _cur.extend(a for a in _aliases if a not in _cur)
+
+FOODS.update({
+    "turmeric": ("herb", ["curcumin", "haldi"]), "fenugreek": ("herb", ["methi"]),
+    "bitter melon": ("vegetable", ["bitter gourd", "karela"]), "amla": ("fruit", ["indian gooseberry"]),
+    "ashwagandha": ("herb", []), "black pepper": ("herb", ["piperine"]), "cinnamon": ("herb", []),
+    "ginseng": ("herb", []), "kava": ("herb", []), "valerian": ("herb", []),
+    "pomegranate": ("fruit", ["pomegranate juice"]), "papaya": ("fruit", []), "avocado": ("fruit", []),
+    "walnuts": ("food", ["walnut"]), "chocolate": ("food", ["cocoa"]), "honey": ("food", []),
+    "oats": ("food", ["oatmeal"]), "pickles": ("food", ["pickled foods", "pickle"]), "spicy food": ("food", ["spicy foods"]),
+    "energy drinks": ("drink", ["energy drink", "cola"]),
+    "omega-3": ("supplement", ["fish oil", "omega-3 fatty acids"]), "vitamin D": ("nutrient", ["vitamin d"]),
+    "vitamin E": ("nutrient", ["vitamin e"]), "vitamin B12": ("nutrient", ["vitamin b12", "cobalamin"]),
+    "folic acid": ("nutrient", ["folate"]), "zinc": ("nutrient", []),
+    "multivitamin": ("supplement", ["multivitamins"]), "probiotics": ("supplement", ["probiotic"]),
+})
+FOODS["milk"][1].extend(["buttermilk", "lassi", "ghee", "butter"])

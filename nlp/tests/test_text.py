@@ -43,3 +43,17 @@ def test_saying_the_sources_do_not_mention_it_is_allowed():
 
 def test_other_medicine_in_answer_is_flagged():
     assert unsupported_terms("Atorvastatin is affected too.", ["Warfarin and leafy vegetables."])["drugs"] == ["atorvastatin"]
+
+def test_vocabulary_has_no_ambiguous_names():
+    from app.lexicon import DRUGS, FOODS
+    seen = {}
+    for g, al in DRUGS.items():
+        for n in [g, *al]:
+            assert seen.setdefault(n.lower(), g) == g, f"{n} belongs to two medicines"
+    foods = {n.lower() for g, (_c, al) in FOODS.items() for n in [g, *al]}
+    assert not foods & set(seen), foods & set(seen)
+    assert len(DRUGS) > 150 and len(FOODS) > 50
+
+def test_new_names_resolve():
+    assert drugs_in("taking Augmentin and Nexpro") == ["amoxicillin and clavulanate", "esomeprazole"]
+    assert foods_in("avoid fish oil and bitter gourd juice") == ["omega-3", "bitter melon"]

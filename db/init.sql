@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS interactions (
   sentence TEXT NOT NULL,
   source VARCHAR(40) NOT NULL,                 -- medlineplus | openfda
   source_url VARCHAR(255) NOT NULL,
-  chunk_id VARCHAR(40) NOT NULL,               -- matching _id in MongoDB chunks
+  chunk_id VARCHAR(100) NOT NULL,               -- matching _id in MongoDB chunks
   FOREIGN KEY (drug_id) REFERENCES drugs(id) ON DELETE CASCADE,
   FOREIGN KEY (food_id) REFERENCES foods(id) ON DELETE CASCADE,
   INDEX idx_pair (drug_id, food_id)

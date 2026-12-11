@@ -40,7 +40,7 @@ test('model that answers without calling a tool is pushed to use one', async () 
 
 test('invented citation is repaired once, then falls back to the source text', async () => {
   const { chat } = script(call('search_sources', { query: 'x' }), say('Yes [S9].'), say('Still wrong [S7].'))
-  const r = await run('q', chat)
+  const r = await run('Do consistent vitamin foods matter?', chat)
   assert.equal(r.mode, 'extractive')
   assert.match(r.answer, /vitamin K/)
   assert.ok(citationsOk(r.answer, new Map([['S1', {}]])))
@@ -100,6 +100,12 @@ test('answer that adds an unsupported food is rewritten, then dropped to the sou
   const r1 = await runAgent({ question: 'q', deps: { chat: ok.chat, tools, verify, entities: async () => ({ drugs: [], foods: [] }) } })
   assert.equal(r1.mode, 'agent'); assert.match(r1.answer, /steady/)
   const bad = script(call('search_sources', { query: 'x' }), say('Coffee matters [S1].'), say('Coffee still [S1].'))
-  const r2 = await runAgent({ question: 'q', deps: { chat: bad.chat, tools, verify, entities: async () => ({ drugs: [], foods: [] }) } })
+  const r2 = await runAgent({ question: 'Do consistent vitamin foods matter?', deps: { chat: bad.chat, tools, verify, entities: async () => ({ drugs: [], foods: [] }) } })
   assert.equal(r2.mode, 'extractive')
+})
+
+test('fallback with no matching sentence says not found instead of showing unrelated text', async () => {
+  const { chat } = script(call('search_sources', { query: 'x' }), say('Bad [S9].'), say('Bad again [S9].'))
+  const r = await run('Is turmeric okay with apixaban?', chat)   // the fake passage is about vitamin K, nothing matches
+  assert.equal(r.mode, 'no_evidence'); assert.deepEqual(r.sources, [])
 })

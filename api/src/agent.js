@@ -20,7 +20,7 @@ export function bestSentences(question, evidence, n = 2) {
   for (const e of evidence.values()) {
     for (const sent of e.text.split(/(?<=[.!?])\s+/)) {
       const hit = (sent.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter(w => words.has(w)).length
-      if (sent.length > 25) cands.push({ sent, ref: e.ref, hit })
+      if (sent.length > 25 && hit > 0) cands.push({ sent, ref: e.ref, hit })
     }
   }
   return cands.sort((a, b) => b.hit - a.hit).slice(0, n)
@@ -110,9 +110,16 @@ export async function runAgent({ question, history = [], sessionId, deps, emit =
     text = final && !/\[S\d+\]/.test(final) && /only help|not about|food, nutrition/i.test(final) ? final
       : 'I could not find this in my sources. Please ask a pharmacist or doctor.'
   } else if (text === null || !citationsOk(text, ctx.evidence)) {
-    mode = 'extractive'
-    log({ type: 'step', name: 'verify', detail: 'showing source passages directly' })
-    text = bestSentences(question, ctx.evidence).map(c => `${c.sent} [${c.ref}]`).join('\n\n')
+    const best = bestSentences(question, ctx.evidence)
+    if (best.length) {
+      mode = 'extractive'
+      log({ type: 'step', name: 'verify', detail: 'showing source passages directly' })
+      text = best.map(c => `${c.sent} [${c.ref}]`).join('\n\n')
+    } else {
+      mode = 'no_evidence'   // nothing in the sources relates to the question's words
+      text = 'I found the medicine in my sources, but nothing that answers this question. Please ask a pharmacist or doctor.'
+      ctx.evidence.clear()
+    }
   }
 
   const used = new Set(citedRefs(text))

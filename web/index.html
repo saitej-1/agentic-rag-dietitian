@@ -27,9 +27,11 @@
       </ul>
     </section>
     <ol id="log" aria-live="polite"></ol>
-    <form id="ask" autocomplete="off">
+    <p id="ideashead" class="ideas-head" hidden>Ideas for your pill box</p>
+    <ul id="ideas" class="ideas"></ul>
+    <form id="ask" autocomplete="off" class="has-sug">
       <label for="q" class="sr">Your question</label>
-      <input id="q" maxlength="400" required minlength="3" placeholder="Ask about a food and a medicine…">
+      <input id="q" maxlength="400" required minlength="3" placeholder="Ask about a food and a medicine… start typing a name">
       <button id="go">Ask</button>
     </form>
     <p class="fine">Information from public drug labels (MedlinePlus, FDA). Not medical advice. Check with your doctor or pharmacist before changing food, medicines or supplements.</p>
@@ -42,18 +44,17 @@
       <ul id="meds" class="chips"></ul>
       <form id="addmed">
         <label for="med" class="sr">Add a medicine</label>
-        <input id="med" list="druglist" placeholder="Add a medicine, e.g. warfarin" maxlength="80">
+        <input id="med" placeholder="Add a medicine, e.g. warfarin" maxlength="80">
         <button>Add</button>
       </form>
       <p id="medmsg" class="msg" role="status"></p>
-      <datalist id="druglist"></datalist>
     </section>
 
     <section class="card" aria-labelledby="qc">
       <h2 id="qc">Quick check</h2>
       <p class="hint">No AI here. Shows the matching sentences from the labels, word for word.</p>
       <form id="check">
-        <label for="cd" class="sr">Medicine</label><input id="cd" list="druglist" placeholder="Medicine" required maxlength="80">
+        <label for="cd" class="sr">Medicine</label><input id="cd" placeholder="Medicine" required maxlength="80">
         <label for="cf" class="sr">Food</label><input id="cf" placeholder="Food or drink, e.g. milk" required maxlength="80">
         <button>Look up</button>
       </form>

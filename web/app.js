@@ -1,3 +1,4 @@
+import { attach, loadVocab } from './suggest.js'
 const $ = id => document.getElementById(id)
 const el = (tag, cls = '', text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text })
 const KINDS = { agent: 'ANSWER', extractive: 'FROM THE LABEL', no_evidence: 'NOT FOUND', emergency: 'URGENT' }
@@ -30,6 +31,11 @@ async function loadMeds() {
     li.append(x); ul.append(li)
   }
   if (!medicines.length) ul.append(el('li', 'none', 'none saved yet'))
+  const ideas = $('ideas'); ideas.replaceChildren()
+  for (const m of medicines.slice(0, 3)) for (const q of [`What foods should I avoid with ${m}?`, `Can I drink alcohol with ${m}?`]) {
+    const li = el('li'), b = el('button', '', q); b.type = 'button'; b.onclick = () => ask(q); li.append(b); ideas.append(li)
+  }
+  $('ideashead').hidden = !medicines.length
 }
 $('addmed').onsubmit = async e => {
   e.preventDefault()
@@ -136,6 +142,9 @@ document.querySelectorAll('.examples button').forEach(b => b.onclick = () => ask
 ;(async () => {
   if (!sessionId) await newSession()
   loadMeds()
-  const { drugs } = await (await fetch('/api/drugs')).json()
-  $('druglist').append(...drugs.map(d => Object.assign(document.createElement('option'), { value: d })))
+  await loadVocab()
+  attach($('q'), { token: true })
+  attach($('med'), { only: 'drug' })
+  attach($('cd'), { only: 'drug' })
+  attach($('cf'), { only: 'food' })
 })()

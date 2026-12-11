@@ -49,6 +49,18 @@ export function createApp({ db, mongo, tools, index, chat, entities, verify, web
     res.json({ drugs: rows.map(r => r.name) })
   }))
 
+  // Names the UI can suggest while typing: medicines and foods, each with brand or common aliases.
+  let vocab = null
+  api.get('/vocab', wrap(async (_req, res) => {
+    if (!vocab) {
+      const group = rows => { const m = new Map(); for (const r of rows) { (m.get(r.name) ?? m.set(r.name, { name: r.name, category: r.category, aliases: [] }).get(r.name)).aliases.push(...(r.alias ? [r.alias] : [])) } return [...m.values()] }
+      const [d] = await db.query("SELECT d.name, 'medicine' category, a.alias FROM drugs d LEFT JOIN drug_aliases a ON a.drug_id=d.id WHERE d.medlineplus_url IS NOT NULL OR d.openfda_set_id IS NOT NULL ORDER BY d.name")
+      const [f] = await db.query('SELECT f.name, f.category, a.alias FROM foods f LEFT JOIN food_aliases a ON a.food_id=f.id ORDER BY f.name')
+      vocab = { drugs: group(d), foods: group(f) }
+    }
+    res.set('cache-control', 'public, max-age=3600').json(vocab)
+  }))
+
   api.get('/medicines', needSession, wrap(async (req, res) => {
     const [rows] = await db.query('SELECT d.name FROM user_medicines m JOIN drugs d ON d.id=m.drug_id WHERE m.session_id=? ORDER BY d.name', [req.sessionId])
     res.json({ medicines: rows.map(r => r.name) })

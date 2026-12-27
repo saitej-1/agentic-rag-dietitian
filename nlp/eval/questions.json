@@ -1,0 +1,122 @@
+[
+ {
+  "drug": "warfarin",
+  "q": "How steady should my vitamin K intake be while on warfarin?",
+  "evidence": "consistent amounts? of vitamin K"
+ },
+ {
+  "drug": "warfarin",
+  "q": "Can I eat big plates of spinach or kale with warfarin?",
+  "evidence": "green leafy vegetables"
+ },
+ {
+  "drug": "warfarin",
+  "q": "Is grapefruit juice a problem with Coumadin?",
+  "evidence": "grapefruit"
+ },
+ {
+  "drug": "atorvastatin",
+  "q": "Can I drink grapefruit juice with Lipitor?",
+  "evidence": "grapefruit"
+ },
+ {
+  "drug": "atorvastatin",
+  "q": "Is it okay to have a beer or wine on atorvastatin?",
+  "evidence": "alcoholic beverages while you are taking atorvastatin"
+ },
+ {
+  "drug": "atorvastatin",
+  "q": "Should I take the atorvastatin liquid with a meal?",
+  "evidence": "empty stomach \\(at least 1 hour before"
+ },
+ {
+  "drug": "simvastatin",
+  "q": "What if I have more than two drinks a day on simvastatin?",
+  "evidence": "more than two alcoholic beverages"
+ },
+ {
+  "drug": "metronidazole",
+  "q": "How many days after my last metronidazole dose must I avoid alcohol?",
+  "evidence": "at least 3 days after your final dose"
+ },
+ {
+  "drug": "metronidazole",
+  "q": "Can I breastfeed while taking metronidazole?",
+  "evidence": "pump and discard"
+ },
+ {
+  "drug": "doxycycline",
+  "q": "Can I take doxycycline with milk if it upsets my stomach?",
+  "evidence": "with food or milk"
+ },
+ {
+  "drug": "doxycycline",
+  "q": "Do antacids or calcium pills change when I should take doxycycline?",
+  "evidence": "antacids, calcium supplements"
+ },
+ {
+  "drug": "ciprofloxacin",
+  "q": "Can I have yogurt or cheese with ciprofloxacin?",
+  "evidence": "dairy products or calcium-fortified"
+ },
+ {
+  "drug": "ciprofloxacin",
+  "q": "Should I cut back on coffee and energy drinks on cipro?",
+  "evidence": "caffeine-containing products"
+ },
+ {
+  "drug": "levothyroxine",
+  "q": "How long before breakfast should I take levothyroxine?",
+  "evidence": "30 minutes to 1 hour before breakfast"
+ },
+ {
+  "drug": "levothyroxine",
+  "q": "Does soy baby formula affect levothyroxine?",
+  "evidence": "soybean[- ](based )?infant formula"
+ },
+ {
+  "drug": "levothyroxine",
+  "q": "How far apart should I take levothyroxine and my calcium or iron tablets?",
+  "evidence": "4 hours before or 4 hours after you take levothyroxine"
+ },
+ {
+  "drug": "lisinopril",
+  "q": "Is a potassium salt substitute safe with lisinopril?",
+  "evidence": "salt substitutes containing potassium"
+ },
+ {
+  "drug": "spironolactone",
+  "q": "Can I drink alcohol with spironolactone?",
+  "evidence": "drinking alcohol while you are taking spironolactone"
+ },
+ {
+  "drug": "spironolactone",
+  "q": "Should I take spironolactone suspension with food or without?",
+  "evidence": "consistently either with food or without food"
+ },
+ {
+  "drug": "phenelzine",
+  "q": "Do I have to avoid caffeine on phenelzine?",
+  "evidence": "contain caffeine during your treatment with phenelzine"
+ },
+ {
+  "drug": "phenelzine",
+  "q": "Can I drink wine while on phenelzine?",
+  "evidence": "do not drink alcohol while you are taking phenelzine"
+ },
+ {
+  "drug": "alendronate",
+  "q": "Can I swallow alendronate with coffee or orange juice?",
+  "evidence": "tea, coffee, juice, milk, mineral water"
+ },
+ {
+  "drug": "alendronate",
+  "q": "How long must I wait to eat after taking alendronate?",
+  "evidence": "do not eat, drink, or take any other medications.{0,90}at least 30 minutes"
+ },
+ {
+  "drug": "sertraline",
+  "q": "Is it safe to drink alcohol on sertraline?",
+  "evidence": "alcoholic beverages while you are taking sertraline"
+ }
+]

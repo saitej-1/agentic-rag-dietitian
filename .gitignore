@@ -4,3 +4,5 @@ __pycache__
 .pytest_cache
 nlp/data/cache
 .env
+nlp/eval/corpus.json
+nlp/eval/chunk_embeddings.npy
